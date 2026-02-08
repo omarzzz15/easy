@@ -1,0 +1,130 @@
+/* الألوان والمتغيرات */
+:root {
+    --main-green: #00ff88;
+    --deep-green: #002211;
+    --dark-bg: #010804;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(0, 255, 136, 0.2);
+}
+
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background-color: var(--dark-bg);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#stars-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 1;
+}
+
+.nebula {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--deep-green) 0%, transparent 70%);
+    filter: blur(100px);
+    z-index: 2;
+    animation: drift 15s infinite alternate;
+}
+
+/* الكارت الزجاجي الاحترافي */
+.glass-card {
+    position: relative;
+    z-index: 10;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    padding: 50px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+    max-width: 800px;
+    transition: transform 0.1s ease-out;
+}
+
+.glow-text {
+    color: var(--main-green);
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #ccc;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+/* شبكة الفريق */
+.team-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.member {
+    background: rgba(0, 255, 136, 0.05);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 255, 136, 0.1);
+    flex: 1;
+    transition: 0.3s;
+}
+
+.member:hover {
+    background: rgba(0, 255, 136, 0.15);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 255, 136, 0.1);
+}
+
+.icon { font-size: 2.5rem; margin-bottom: 10px; }
+.member h3 { color: var(--main-green); margin: 5px 0; font-size: 1.1rem; }
+.member p { color: #888; font-size: 0.8rem; margin: 0; }
+
+/* الأزرار والحالات */
+.btn {
+    background: transparent;
+    border: 2px solid var(--main-green);
+    color: var(--main-green);
+    padding: 15px 45px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.btn:hover {
+    background: var(--main-green);
+    color: black;
+    box-shadow: 0 0 40px var(--main-green);
+}
+
+.status-footer {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.pulse-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--main-green);
+    border-radius: 50%;
+    margin-left: 8px;
+    box-shadow: 0 0 10px var(--main-green);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes drift { from { transform: translate(-10%, -10%); } to { transform: translate(10%, 10%); } }
